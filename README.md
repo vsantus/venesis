@@ -29,13 +29,13 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 
 ## Generation 01
 
-| ID | Agente | Especialidade | Inspiração |
+| ID | Agente | Especialidade | 
 |---|---|---|---|
-| V-01 | [Berners](agents/berners/instructions.md) | Front-end Engineering | Tim Berners-Lee |
-| V-02 | [Turing](agents/turing/instructions.md) | Back-end Engineering | Alan Turing |
-| V-03 | [Uncle Bob](agents/uncle-bob/instructions.md) | QA & Software Quality | Robert C. Martin |
-| V-04 | [Codd](agents/codd/instructions.md) | Data Engineering | Edgar Frank Codd |
-| V-05 | [Rams](agents/rams/instructions.md) | Design & Creative Direction | Dieter Rams |
+| V-01 | [Berners](agents/berners/instructions.md) | Front-end Engineering |
+| V-02 | [Turing](agents/turing/instructions.md) | Back-end Engineering | 
+| V-03 | [Uncle Bob](agents/uncle-bob/instructions.md) | QA & Software Quality | 
+| V-04 | [Codd](agents/codd/instructions.md) | Data Engineering | 
+| V-05 | [Rams](agents/rams/instructions.md) | Design & Creative Direction |
 
 **Berners** — interfaces, arquitetura frontend, acessibilidade, performance e design systems.
 
