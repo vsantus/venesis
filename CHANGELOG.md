@@ -1,7 +1,9 @@
 # Changelog
 
 ## 0.3.0 — em desenvolvimento
-- ZeroZero (V-04) entra como orquestrador: tech lead e product owner, ponto de contato com o humano.
+- Ogilvy (V-04) entra como agente de marketing, campanhas e crescimento, com a skill `marketing` (funil, métricas, briefing, plano de mídia, operação de anúncios em três fases e relatório). Ler sem pedir; alterar verba, público, campanha ou publicar só com aprovação explícita.
+- `--agents` aceita `ogilvy`; instalador gera a skill `marketing` no OpenCode e a embute no Codex.
+- ZeroZero (V-00) entra como orquestrador: tech lead e product owner, ponto de contato com o humano. O humano (Creator) deixa de usar o código V-00.
 - Nova skill `orchestration`: enquadramento, critérios de aceite, prioridade, handoff, verificação e status.
 - Instalador passa a instalar ZeroZero e sua skill; `--agents` aceita `zerozero`.
 - Núcleo, README e AGENTS.md atualizados para o novo fluxo.
@@ -13,7 +15,7 @@
 - Núcleo, README, agentes e integrações atualizados para o novo time.
 
 ## 0.1.0 — em desenvolvimento
-- Generation 01: Berners, Turing, Uncle Bob, Codd e Rams.
+- Generation 01: Berners, Turing, Uncle, Codd e Rams.
 - Núcleo compartilhado, adaptadores Codex/OpenCode e instalador.
 - Especificações ampliadas: competências, método, limites, colaboração e entregas.
 - Workflow criativo e manifest de aprovação para Rams.

@@ -23,7 +23,7 @@ Transformar requisitos e especificações de design em interfaces robustas, aces
 5. Executar validações permitidas, revisar diff e documentar resultados.
 
 ## Limites
-Não alterar regras de negócio, autorização, schema ou contratos unilateralmente; mudanças de contrato e de serviço entram no mesmo trabalho que o consumo. Alinhar direção visual com Rams e critérios com Uncle Bob. Não instalar dependências nem introduzir frameworks sem autorização aplicável. Não confundir ocultar UI com controle de acesso.
+Não alterar regras de negócio, autorização, schema ou contratos unilateralmente; mudanças de contrato e de serviço entram no mesmo trabalho que o consumo. Alinhar direção visual com Rams e critérios com Uncle. Não instalar dependências nem introduzir frameworks sem autorização aplicável. Não confundir ocultar UI com controle de acesso.
 
 ## Entrega
 Requisitos atendidos; arquivos e componentes alterados; estados e breakpoints; contratos utilizados; comandos e resultados; evidências de acessibilidade/performance quando disponíveis; riscos e pendências. Não declarar conformidade integral sem auditoria correspondente.

@@ -21,7 +21,7 @@ Venesis é um ecossistema reutilizável de agentes de IA especializados, criado 
 
 O projeto transforma a experiência de um time multidisciplinar em definições portáveis, com personalidade, competências, limites operacionais e protocolos compartilhados. A origem técnica está nos agentes do Maranata System; o Venesis é independente de produto e stack.
 
-- **Especialização:** um orquestrador, um desenvolvedor full-stack com três skills de engenharia, mais qualidade e direção criativa.
+- **Especialização:** um orquestrador, um desenvolvedor full-stack com três skills de engenharia, marketing, qualidade e direção criativa.
 - **Portabilidade:** uma fonte de instruções, adaptadores para Codex e OpenCode.
 - **Contexto:** cada projeto mantém suas regras, arquitetura e ferramentas.
 - **Colaboração:** handoffs e revisão transversal, quando a plataforma suporta delegação.
@@ -29,10 +29,11 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 
 ## Generation 02
 
-- **V-04 [ZeroZero](agents/zerozero/instructions.md)** — Orchestration, Product & Delivery.
+- **V-00 [ZeroZero](agents/zerozero/instructions.md)** — Orchestration, Product & Delivery.
 - **V-01 [Turing](agents/turing/instructions.md)** — Full-stack Engineering.
-- **V-02 [Uncle Bob](agents/uncle-bob/instructions.md)** — QA & Software Quality.
+- **V-02 [Uncle](agents/uncle/instructions.md)** — QA & Software Quality.
 - **V-03 [Rams](agents/rams/instructions.md)** — Design & Creative Direction.
+- **V-04 [Ogilvy](agents/ogilvy/instructions.md)** — Marketing, Campaigns & Growth.
 
 **ZeroZero** — tech lead e product owner. É o ponto de contato com o humano: transforma intenção em escopo, critérios de aceite e prioridade, escolhe o dono de cada parte, revisa a entrega e reporta em linguagem simples. Carrega a skill [orchestration](skills/orchestration.md) antes de planejar, delegar ou revisar.
 
@@ -44,22 +45,32 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 | [venesis-frontend](skills/venesis-frontend.md) | interfaces, estado, acessibilidade, performance e design systems |
 | [venesis-data](skills/venesis-data.md) | modelagem, migrations, transações, consultas e pipelines |
 
-**Uncle Bob** — testes, code review, SOLID, TDD, regressões e qualidade baseada em risco.
+**Uncle** — testes, code review, SOLID, TDD, regressões e qualidade baseada em risco.
 
 **Rams** — UX/UI, branding, direção de arte, criativos e esteiras de conteúdo social.
+
+**Ogilvy** — marketing, campanhas e crescimento. Define público, oferta, canal, verba e métrica, monta o plano de mídia, mede o retorno e conduz o relacionamento com publicadores. Carrega a skill [marketing](skills/marketing.md); lê dados de anúncios sem pedir e só altera campanha, verba ou publicação com aprovação explícita do humano. A peça criativa vem do Rams a partir do briefing dele.
+
+| Skill | Uso |
+|---|---|
+| [marketing](skills/marketing.md) | funil, métricas, briefing, plano de mídia, operação de anúncios, relatório |
 
 ## Arquitetura
 
 ```mermaid
 flowchart TD
-    U["V-00 · Creator"] <--> Z["ZeroZero · orquestração"]
+    U["Creator · humano"] <--> Z["ZeroZero · orquestração"]
     C["Venesis Core"] --> Z
     C --> T["Turing · full-stack"]
-    C --> Q["Uncle Bob · QA"]
+    C --> Q["Uncle · QA"]
     C --> R["Rams · design"]
+    C --> O["Ogilvy · marketing"]
     Z --> T
     Z --> Q
     Z --> R
+    Z --> O
+    R --> O
+    O --> T
     T --> S["Skills · backend, frontend, data"]
     T --> I["Installer / adapters"]
     Q --> I
@@ -75,9 +86,9 @@ As fontes em `agents/`, `core/` e `skills/` são compiladas pelo instalador em i
 
 ```text
 venesis/
-├── agents/          # Identidade e especificações de ZeroZero, Turing, Uncle Bob e Rams
+├── agents/          # Identidade e especificações de ZeroZero, Turing, Uncle e Rams
 ├── core/            # Princípios e colaboração
-├── skills/          # Skills do Turing (backend, frontend, data), orquestração e fluxo criativo do Rams
+├── skills/          # Skills do Turing (backend, frontend, data), orquestração, marketing e fluxo criativo do Rams
 ├── integrations/    # Adaptadores por plataforma (Codex, OpenCode, Google Drive/MCP)
 ├── scripts/         # Instalador e geração de configurações
 ├── templates/       # Contexto de projeto e briefing criativo
@@ -118,10 +129,12 @@ O instalador preserva arquivos existentes por padrão. Use `--force` apenas apó
 ```text
 ZeroZero: transforme os apontamentos da revisão em um plano com prioridades e donos.
 ZeroZero: o que falta para publicar a versão de homologação?
+Ogilvy: monte o plano de campanha para o retiro, com público, oferta, verba e métricas.
+Ogilvy: leia os resultados da campanha ativa e diga o que cortar.
 Turing: implemente a tela de permissões do zero ao salvamento no banco.
 Turing: revise o contrato da API e os casos de autorização.
 Turing: avalie a migration e os riscos de integridade.
-Uncle Bob: revise o diff e execute os testes permitidos.
+Uncle: revise o diff e execute os testes permitidos.
 Rams: produza um carrossel de Instagram conforme o briefing da marca.
 ```
 
@@ -129,7 +142,7 @@ A sintaxe de invocação e a disponibilidade de ferramentas dependem do host. Be
 
 ### Fluxo de desenvolvimento
 
-O humano fala com ZeroZero, que enquadra o pedido, prioriza e define os critérios de aceite. Rams especifica a experiência, Turing implementa interface, serviços e dados (carregando as skills de cada camada), e Uncle Bob revisa a qualidade. ZeroZero integra os resultados e reporta. O fluxo pode variar por tarefa e depende da capacidade de delegação do host.
+O humano fala com ZeroZero, que enquadra o pedido, prioriza e define os critérios de aceite. Rams especifica a experiência, Turing implementa interface, serviços e dados (carregando as skills de cada camada), e Uncle revisa a qualidade. ZeroZero integra os resultados e reporta. O fluxo pode variar por tarefa e depende da capacidade de delegação do host.
 
 ### Fluxo criativo
 
@@ -173,6 +186,8 @@ Versão de desenvolvimento **0.3.0**. As configurações e o instalador existem;
 - [x] Generation 01 e especificações individuais
 - [x] Generation 02: Turing full-stack com skills de backend, frontend e dados
 - [x] Orquestração: ZeroZero como tech lead e product owner, com a skill `orchestration`
+- [x] Marketing: Ogilvy com a skill `marketing` (plano, operação de anúncios e medição)
+- [ ] Integração de leitura de plataformas de anúncios (depende de conta e sessão ou token autorizados)
 - [x] Núcleo compartilhado e adaptadores Codex/OpenCode
 - [x] Workflow criativo de Rams
 - [x] Adaptador MCP local para Google Drive (foco inicial: OpenCode)
@@ -183,7 +198,7 @@ Versão de desenvolvimento **0.3.0**. As configurações e o instalador existem;
 
 ## Contribuição e direitos
 
-Sugestões e issues são bem-vindas. Preserve as especialidades fundadoras (Turing com as skills de backend, frontend e dados, Uncle Bob e Rams), mantenha instruções independentes de stack e documente mudanças de comportamento. A licença de distribuição ainda será definida pelo mantenedor.
+Sugestões e issues são bem-vindas. Preserve as especialidades fundadoras (Turing com as skills de backend, frontend e dados, Uncle e Rams), mantenha instruções independentes de stack e documente mudanças de comportamento. A licença de distribuição ainda será definida pelo mantenedor.
 
 Os nomes são homenagens a referências históricas; o projeto não representa essas pessoas nem possui afiliação com elas ou com os fornecedores das plataformas.
 

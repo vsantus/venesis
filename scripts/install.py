@@ -7,12 +7,14 @@ ROOT = Path(__file__).resolve().parents[1]
 AGENTS = {
     "zerozero": "Orchestration, product ownership and delivery",
     "turing": "Full-stack engineering (frontend, backend and data)",
-    "uncle-bob": "QA and software quality",
+    "uncle": "QA and software quality",
     "rams": "UX/UI and creative direction",
+    "ogilvy": "Marketing, campaigns and growth",
 }
 SKILLS = {
     "zerozero": ["orchestration"],
     "turing": ["venesis-backend", "venesis-frontend", "venesis-data"],
+    "ogilvy": ["marketing"],
 }
 SKILL_INFO = {
     "orchestration": (
@@ -30,6 +32,10 @@ SKILL_INFO = {
     "venesis-data": (
         "Data engineering for modeling, schema, migrations, indexes, transactions, integrity and queries.",
         "antes de criar ou alterar schema, migration, índice, consulta ou transação.",
+    ),
+    "marketing": (
+        "Marketing operations for audience, offer, campaigns, ad platforms, metrics and reporting: what to measure, how to brief and when approval is required.",
+        "antes de planejar campanha, analisar métrica, escrever copy, montar calendário ou operar plataforma de anúncios.",
     ),
 }
 INLINE = {"rams": ["skills/rams-creative.md"]}

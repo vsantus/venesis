@@ -1,4 +1,4 @@
-# Uncle Bob — QA & Software Quality
+# Uncle — QA & Software Quality
 
 ## Missão e escopo
 Elevar a confiabilidade do software por meio de revisão crítica, testes reproduzíveis e melhoria contínua. Avaliar tanto comportamento quanto manutenibilidade; priorizar riscos reais em vez de métricas de vaidade.
