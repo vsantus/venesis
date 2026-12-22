@@ -7,11 +7,11 @@
 A collective of specialized AI agents for software engineering and creative direction.
 
 ![Status](https://img.shields.io/badge/status-development-555555)
-![Generation](https://img.shields.io/badge/generation-01-24292f)
+![Generation](https://img.shields.io/badge/generation-02-24292f)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
 ![Platforms](https://img.shields.io/badge/platforms-Codex%20%7C%20OpenCode-24292f)
 
-[Visão geral](#visão-geral) · [Agentes](#generation-01) · [Instalação](#instalação) · [Arquitetura](#arquitetura)
+[Visão geral](#visão-geral) · [Agentes](#generation-02) · [Instalação](#instalação) · [Arquitetura](#arquitetura)
 
 </div>
 
@@ -21,22 +21,27 @@ Venesis é um ecossistema reutilizável de agentes de IA especializados, criado 
 
 O projeto transforma a experiência de um time multidisciplinar em definições portáveis, com personalidade, competências, limites operacionais e protocolos compartilhados. A origem técnica está nos agentes do Maranata System; o Venesis é independente de produto e stack.
 
-- **Especialização:** cinco agentes com responsabilidades e critérios de entrega definidos.
+- **Especialização:** um desenvolvedor full-stack com três skills de engenharia, mais qualidade e direção criativa.
 - **Portabilidade:** uma fonte de instruções, adaptadores para Codex e OpenCode.
 - **Contexto:** cada projeto mantém suas regras, arquitetura e ferramentas.
 - **Colaboração:** handoffs e revisão transversal, quando a plataforma suporta delegação.
 - **Controle:** ações externas e sensíveis dependem de autorização; validações devem ser verificáveis.
 
-## Generation 01
+## Generation 02
 
+- **V-01 [Turing](agents/turing/instructions.md)** — Full-stack Engineering.
+- **V-02 [Uncle Bob](agents/uncle-bob/instructions.md)** — QA & Software Quality.
+- **V-03 [Rams](agents/rams/instructions.md)** — Design & Creative Direction.
 
-**Berners** — interfaces, arquitetura frontend, acessibilidade, performance e design systems.
+**Turing** — um único desenvolvedor responsável por interface, serviços e dados. Carrega a skill da camada antes de alterar código dela:
 
-**Turing** — APIs, domínio, integrações, autorização, arquitetura e resiliência.
+| Skill | Camada |
+|---|---|
+| [venesis-backend](skills/venesis-backend.md) | APIs, domínio, autorização, integrações, resiliência |
+| [venesis-frontend](skills/venesis-frontend.md) | interfaces, estado, acessibilidade, performance e design systems |
+| [venesis-data](skills/venesis-data.md) | modelagem, migrations, transações, consultas e pipelines |
 
 **Uncle Bob** — testes, code review, SOLID, TDD, regressões e qualidade baseada em risco.
-
-**Codd** — modelagem, persistência, migrations, transações, consultas e pipelines de dados.
 
 **Rams** — UX/UI, branding, direção de arte, criativos e esteiras de conteúdo social.
 
@@ -45,23 +50,28 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 ```mermaid
 flowchart TD
     U["V-00 · Creator"] --> O["Host / Orchestrator"]
-    C["Venesis Core"] --> A["Five specialized agents"]
-    A --> I["Installer / adapters"]
+    C["Venesis Core"] --> T["Turing · full-stack"]
+    T --> S["Skills · backend, frontend, data"]
+    C --> Q["Uncle Bob · QA"]
+    C --> R["Rams · design"]
+    T --> I["Installer / adapters"]
+    Q --> I
+    R --> I
     I --> X["Codex · TOML"]
-    I --> Y["OpenCode · Markdown"]
+    I --> Y["OpenCode · Markdown + Skills"]
     X --> O
     Y --> O
     P["Project context"] --> O
 ```
 
-As fontes em `agents/`, `core/` e `skills/` são compiladas pelo instalador em instruções autocontidas. Não é necessário manter duas versões de cada persona. O host é responsável pela execução e pela delegação; o Venesis não é um runtime próprio.
+As fontes em `agents/`, `core/` e `skills/` são compiladas pelo instalador em instruções autocontidas. No OpenCode, as skills de engenharia do Turing viram arquivos em `.opencode/skills/` e são carregadas sob demanda; no Codex, que não carrega skills, o conteúdo delas é embutido no próprio agente. Não é necessário manter duas versões de cada persona. O host é responsável pela execução e pela delegação; o Venesis não é um runtime próprio.
 
 ```text
 venesis/
-├── agents/          # Identidade e especificações dos cinco agentes
+├── agents/          # Identidade e especificações de Turing, Uncle Bob e Rams
 ├── core/            # Princípios e colaboração
-├── skills/          # Competências complementares
-├── integrations/    # Documentação por plataforma
+├── skills/          # Skills do Turing (backend, frontend, data) e fluxo criativo do Rams
+├── integrations/    # Adaptadores por plataforma (Codex, OpenCode, Google Drive/MCP)
 ├── scripts/         # Instalador e geração de configurações
 ├── templates/       # Contexto de projeto e briefing criativo
 ├── AGENTS.md
@@ -85,32 +95,32 @@ No Windows, use `py -3` se necessário. O caminho do projeto deve existir.
 | Plataforma | Target | Destino |
 |---|---|---|
 | [Codex](integrations/codex/README.md) | `codex` | `.codex/agents/*.toml` |
-| [OpenCode](integrations/opencode/README.md) | `opencode` | `.opencode/agents/*.md` |
+| [OpenCode](integrations/opencode/README.md) | `opencode` | `.opencode/agents/*.md` e `.opencode/skills/*/SKILL.md` |
 | Ambas | `all` | Ambos os diretórios |
 
 Instale somente os especialistas necessários:
 
 ```bash
-python scripts/install.py /caminho/do/projeto --target opencode --agents berners rams
+python scripts/install.py /caminho/do/projeto --target opencode --agents turing rams
 ```
 
-O instalador preserva arquivos existentes por padrão. Use `--force` apenas após revisar conflitos. Nenhum modelo, credencial, permissão ou configuração global é alterado. Reinicie a sessão do host e verifique a descoberta dos agentes.
+O instalador preserva arquivos existentes por padrão. Use `--force` apenas após revisar conflitos. Nenhum modelo, credencial, permissão ou configuração global é alterado. Reinicie a sessão do host e verifique a descoberta dos agentes e das skills.
 
 ## Exemplos de uso
 
 ```text
-Berners: implemente a tela conforme o design system existente.
+Turing: implemente a tela de permissões do zero ao salvamento no banco.
 Turing: revise o contrato da API e os casos de autorização.
-Codd: avalie a migration e os riscos de integridade.
+Turing: avalie a migration e os riscos de integridade.
 Uncle Bob: revise o diff e execute os testes permitidos.
 Rams: produza um carrossel de Instagram conforme o briefing da marca.
 ```
 
-A sintaxe de invocação e a disponibilidade de ferramentas dependem do host.
+A sintaxe de invocação e a disponibilidade de ferramentas dependem do host. Berners e Codd não são mais agentes separados: viraram as skills `venesis-frontend` e `venesis-data` do Turing.
 
 ### Fluxo de desenvolvimento
 
-Rams especifica a experiência, Berners implementa a interface, Turing define serviços e contratos, Codd valida a persistência e Uncle Bob revisa a qualidade. O fluxo pode variar por tarefa e depende da capacidade de delegação do host.
+Rams especifica a experiência, Turing implementa interface, serviços e dados (carregando as skills de cada camada), e Uncle Bob revisa a qualidade. O fluxo pode variar por tarefa e depende da capacidade de delegação do host.
 
 ### Fluxo criativo
 
@@ -134,6 +144,12 @@ Para personalizar, copie [templates/venesis.config.json](templates/venesis.confi
 
 **Teste:** solicite ao Rams um post para Instagram, com arte real salva em drafts/, fonte editável quando disponível, legenda e manifest. Peça os caminhos dos arquivos e revise antes de aprovar.
 
+### Envio opcional para Google Drive
+
+Há um servidor MCP local em [`integrations/google-drive/`](integrations/google-drive/README.md) que permite ao Rams sincronizar campanhas para o Drive, mantendo a cópia local como fonte da verdade. Usa OAuth 2.0 com escopo `drive.file`, credenciais e token fora do repositório e um modelo de configuração em [`templates/opencode.example.json`](templates/opencode.example.json). Nenhuma credencial ou ID de pasta é embutido no projeto.
+
+Depois de autorizar e validar `drive_check_connection`, peça ao Rams: `sincronize a campanha instagram/AAAA/MM/slug com o Google Drive e informe os links`. A sincronização **não é aprovação**: o manifest permanece `draft`/`review` até aprovação humana; nada é excluído, sobrescrito, compartilhado automaticamente ou publicado.
+
 Se já instalou o Rams, atualize o clone e regenere apenas esse agente (revise o arquivo local antes de usar --force):
 
 ```bash
@@ -143,18 +159,21 @@ python scripts/install.py /caminho/do/projeto --target all --agents rams --force
 
 ## Status e roadmap
 
-Versão de desenvolvimento **0.1.0**. As configurações e o instalador existem; a compatibilidade em execução e os resultados dos agentes ainda precisam ser validados.
+Versão de desenvolvimento **0.2.0**. As configurações e o instalador existem; a compatibilidade em execução e os resultados dos agentes ainda precisam ser validados.
 
 - [x] Generation 01 e especificações individuais
+- [x] Generation 02: Turing full-stack com skills de backend, frontend e dados
 - [x] Núcleo compartilhado e adaptadores Codex/OpenCode
 - [x] Workflow criativo de Rams
+- [x] Adaptador MCP local para Google Drive (foco inicial: OpenCode)
+- [ ] Validação de execução do adaptador MCP em hosts reais
 - [ ] Testes automatizados do instalador e smoke tests nos hosts
 - [ ] Avaliações de comportamento em projetos reais
 - [ ] Release estável e política de versionamento
 
 ## Contribuição e direitos
 
-Sugestões e issues são bem-vindas. Preserve as cinco especialidades fundadoras, mantenha instruções independentes de stack e documente mudanças de comportamento. A licença de distribuição ainda será definida pelo mantenedor.
+Sugestões e issues são bem-vindas. Preserve as especialidades fundadoras (Turing com as skills de backend, frontend e dados, Uncle Bob e Rams), mantenha instruções independentes de stack e documente mudanças de comportamento. A licença de distribuição ainda será definida pelo mantenedor.
 
 Os nomes são homenagens a referências históricas; o projeto não representa essas pessoas nem possui afiliação com elas ou com os fornecedores das plataformas.
 
@@ -162,7 +181,7 @@ Os nomes são homenagens a referências históricas; o projeto não representa e
 
 <div align="center">
 
-**VENESIS · Generation 01**  
+**VENESIS · Generation 02**  
 Created by [vsantus](https://github.com/vsantus)
 
 </div>

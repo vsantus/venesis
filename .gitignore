@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Configuração local do OpenCode (gerada a partir de templates/opencode.example.json)
+/opencode.json
+/.opencode/opencode.json
+
+# Variáveis de ambiente locais (podem conter o ID da pasta autorizada)
+.env
+.env.*
+!.env.example
+
+# Material de autenticação do Google Drive — manter FORA do repositório.
+# Sobrescreva pelos ambientes VENESIS_GDRIVE_CREDENTIALS / VENESIS_GDRIVE_TOKEN.
+/.venesis/
+/credentials.json
+/token.json
+/venesis-drive-credentials.json
+/venesis-drive-token.json
+**/credentials.json
+**/token.json

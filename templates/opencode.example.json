@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "venesis-drive": {
+        "type": "local",
+        "command": [
+          "C:/Users/<VOCE>/projetos/venesis/.venv/Scripts/python.exe",
+          "C:/Users/<VOCE>/projetos/venesis/integrations/google-drive/server.py"
+        ],
+        "cwd": "C:/Users/<VOCE>/projetos/venesis",
+        "environment": {
+          "VENESIS_PROJECT_ROOT": "{env:VENESIS_PROJECT_ROOT}",
+          "VENESIS_GDRIVE_CREDENTIALS": "{env:VENESIS_GDRIVE_CREDENTIALS}",
+          "VENESIS_GDRIVE_TOKEN": "{env:VENESIS_GDRIVE_TOKEN}",
+          "VENESIS_GDRIVE_FOLDER_ID": "{env:VENESIS_GDRIVE_FOLDER_ID}"
+        }
+      }
+    }
+  }
+}
