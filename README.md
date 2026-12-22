@@ -21,7 +21,7 @@ Venesis é um ecossistema reutilizável de agentes de IA especializados, criado 
 
 O projeto transforma a experiência de um time multidisciplinar em definições portáveis, com personalidade, competências, limites operacionais e protocolos compartilhados. A origem técnica está nos agentes do Maranata System; o Venesis é independente de produto e stack.
 
-- **Especialização:** um desenvolvedor full-stack com três skills de engenharia, mais qualidade e direção criativa.
+- **Especialização:** um orquestrador, um desenvolvedor full-stack com três skills de engenharia, mais qualidade e direção criativa.
 - **Portabilidade:** uma fonte de instruções, adaptadores para Codex e OpenCode.
 - **Contexto:** cada projeto mantém suas regras, arquitetura e ferramentas.
 - **Colaboração:** handoffs e revisão transversal, quando a plataforma suporta delegação.
@@ -29,9 +29,12 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 
 ## Generation 02
 
+- **V-04 [ZeroZero](agents/zerozero/instructions.md)** — Orchestration, Product & Delivery.
 - **V-01 [Turing](agents/turing/instructions.md)** — Full-stack Engineering.
 - **V-02 [Uncle Bob](agents/uncle-bob/instructions.md)** — QA & Software Quality.
 - **V-03 [Rams](agents/rams/instructions.md)** — Design & Creative Direction.
+
+**ZeroZero** — tech lead e product owner. É o ponto de contato com o humano: transforma intenção em escopo, critérios de aceite e prioridade, escolhe o dono de cada parte, revisa a entrega e reporta em linguagem simples. Carrega a skill [orchestration](skills/orchestration.md) antes de planejar, delegar ou revisar.
 
 **Turing** — um único desenvolvedor responsável por interface, serviços e dados. Carrega a skill da camada antes de alterar código dela:
 
@@ -49,28 +52,32 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 
 ```mermaid
 flowchart TD
-    U["V-00 · Creator"] --> O["Host / Orchestrator"]
-    C["Venesis Core"] --> T["Turing · full-stack"]
-    T --> S["Skills · backend, frontend, data"]
+    U["V-00 · Creator"] <--> Z["ZeroZero · orquestração"]
+    C["Venesis Core"] --> Z
+    C --> T["Turing · full-stack"]
     C --> Q["Uncle Bob · QA"]
     C --> R["Rams · design"]
+    Z --> T
+    Z --> Q
+    Z --> R
+    T --> S["Skills · backend, frontend, data"]
     T --> I["Installer / adapters"]
     Q --> I
     R --> I
     I --> X["Codex · TOML"]
     I --> Y["OpenCode · Markdown + Skills"]
-    X --> O
-    Y --> O
-    P["Project context"] --> O
+    X --> Z
+    Y --> Z
+    P["Project context"] --> Z
 ```
 
 As fontes em `agents/`, `core/` e `skills/` são compiladas pelo instalador em instruções autocontidas. No OpenCode, as skills de engenharia do Turing viram arquivos em `.opencode/skills/` e são carregadas sob demanda; no Codex, que não carrega skills, o conteúdo delas é embutido no próprio agente. Não é necessário manter duas versões de cada persona. O host é responsável pela execução e pela delegação; o Venesis não é um runtime próprio.
 
 ```text
 venesis/
-├── agents/          # Identidade e especificações de Turing, Uncle Bob e Rams
+├── agents/          # Identidade e especificações de ZeroZero, Turing, Uncle Bob e Rams
 ├── core/            # Princípios e colaboração
-├── skills/          # Skills do Turing (backend, frontend, data) e fluxo criativo do Rams
+├── skills/          # Skills do Turing (backend, frontend, data), orquestração e fluxo criativo do Rams
 ├── integrations/    # Adaptadores por plataforma (Codex, OpenCode, Google Drive/MCP)
 ├── scripts/         # Instalador e geração de configurações
 ├── templates/       # Contexto de projeto e briefing criativo
@@ -109,6 +116,8 @@ O instalador preserva arquivos existentes por padrão. Use `--force` apenas apó
 ## Exemplos de uso
 
 ```text
+ZeroZero: transforme os apontamentos da revisão em um plano com prioridades e donos.
+ZeroZero: o que falta para publicar a versão de homologação?
 Turing: implemente a tela de permissões do zero ao salvamento no banco.
 Turing: revise o contrato da API e os casos de autorização.
 Turing: avalie a migration e os riscos de integridade.
@@ -120,7 +129,7 @@ A sintaxe de invocação e a disponibilidade de ferramentas dependem do host. Be
 
 ### Fluxo de desenvolvimento
 
-Rams especifica a experiência, Turing implementa interface, serviços e dados (carregando as skills de cada camada), e Uncle Bob revisa a qualidade. O fluxo pode variar por tarefa e depende da capacidade de delegação do host.
+O humano fala com ZeroZero, que enquadra o pedido, prioriza e define os critérios de aceite. Rams especifica a experiência, Turing implementa interface, serviços e dados (carregando as skills de cada camada), e Uncle Bob revisa a qualidade. ZeroZero integra os resultados e reporta. O fluxo pode variar por tarefa e depende da capacidade de delegação do host.
 
 ### Fluxo criativo
 
@@ -159,10 +168,11 @@ python scripts/install.py /caminho/do/projeto --target all --agents rams --force
 
 ## Status e roadmap
 
-Versão de desenvolvimento **0.2.0**. As configurações e o instalador existem; a compatibilidade em execução e os resultados dos agentes ainda precisam ser validados.
+Versão de desenvolvimento **0.3.0**. As configurações e o instalador existem; a compatibilidade em execução e os resultados dos agentes ainda precisam ser validados.
 
 - [x] Generation 01 e especificações individuais
 - [x] Generation 02: Turing full-stack com skills de backend, frontend e dados
+- [x] Orquestração: ZeroZero como tech lead e product owner, com a skill `orchestration`
 - [x] Núcleo compartilhado e adaptadores Codex/OpenCode
 - [x] Workflow criativo de Rams
 - [x] Adaptador MCP local para Google Drive (foco inicial: OpenCode)

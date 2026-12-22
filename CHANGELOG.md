@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — em desenvolvimento
+- ZeroZero (V-04) entra como orquestrador: tech lead e product owner, ponto de contato com o humano.
+- Nova skill `orchestration`: enquadramento, critérios de aceite, prioridade, handoff, verificação e status.
+- Instalador passa a instalar ZeroZero e sua skill; `--agents` aceita `zerozero`.
+- Núcleo, README e AGENTS.md atualizados para o novo fluxo.
+
 ## 0.2.0 — em desenvolvimento
 - Generation 02: Turing passa a ser o único desenvolvedor, full-stack.
 - Berners, Codd e o back-end viram skills `venesis-frontend`, `venesis-data` e `venesis-backend`, carregadas sob demanda.

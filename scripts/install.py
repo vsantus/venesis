@@ -5,14 +5,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENTS = {
+    "zerozero": "Orchestration, product ownership and delivery",
     "turing": "Full-stack engineering (frontend, backend and data)",
     "uncle-bob": "QA and software quality",
     "rams": "UX/UI and creative direction",
 }
 SKILLS = {
+    "zerozero": ["orchestration"],
     "turing": ["venesis-backend", "venesis-frontend", "venesis-data"],
 }
 SKILL_INFO = {
+    "orchestration": (
+        "Project orchestration for technical leadership and product ownership: scoping, prioritization, delegation, handoffs, verification and reporting to the human.",
+        "antes de planejar uma entrega, quebrar um pedido em tarefas, delegar, acompanhar ou revisar trabalho.",
+    ),
     "venesis-backend": (
         "Backend engineering for APIs, domain rules, authorization, integrations, async work, observability and service tests.",
         "antes de criar ou alterar endpoints, regras de negócio, permissões, integrações ou jobs.",
@@ -36,7 +42,7 @@ def render_body(name, target):
     skills = SKILLS.get(name, [])
     if skills:
         if target == "opencode":
-            lines = ["# Skills", "Instaladas em `.opencode/skills/`. Carregue a skill da camada antes de mexer nela:"]
+            lines = ["# Skills", "Instaladas em `.opencode/skills/`. Carregue a skill relevante antes de mexer na área:"]
             lines += [f"- `{skill}`: {SKILL_INFO[skill][1]}" for skill in skills]
         else:
             lines = ["# Skills", "Este host não carrega skills sob demanda; o conteúdo completo de cada uma segue abaixo."]
