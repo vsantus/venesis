@@ -1,8 +1,11 @@
 # Changelog
 
 ## 0.3.0 — em desenvolvimento
+- Helena (V-05) entra como agente de atendimento e vendas consultivas, inspirada em Helena Rubinstein, com a skill `atendimento` (base de conhecimento do negócio, conversa em seis passos, tom, objeções, encaminhamento e registro). Responde só com informação aprovada; preço, desconto, contrato e cobrança ficam com o humano; mensagem para cliente externo só sai com aprovação explícita.
+- `--agents` aceita `helena`; instalador gera a skill `atendimento` no OpenCode e a embute no Codex.
 - Ogilvy (V-04) entra como agente de marketing, campanhas e crescimento, com a skill `marketing` (funil, métricas, briefing, plano de mídia, operação de anúncios em três fases e relatório). Ler sem pedir; alterar verba, público, campanha ou publicar só com aprovação explícita.
 - `--agents` aceita `ogilvy`; instalador gera a skill `marketing` no OpenCode e a embute no Codex.
+- Ogilvy ganha as skills `copywriting`, `social-media` e `conteudo`: execução de texto, presença orgânica e produção de conteúdo ficam no próprio agente, sem criar novos agentes. O instalador passa a gerar as quatro skills do Ogilvy.
 - ZeroZero (V-00) entra como orquestrador: tech lead e product owner, ponto de contato com o humano. O humano (Creator) deixa de usar o código V-00.
 - Nova skill `orchestration`: enquadramento, critérios de aceite, prioridade, handoff, verificação e status.
 - Instalador passa a instalar ZeroZero e sua skill; `--agents` aceita `zerozero`.

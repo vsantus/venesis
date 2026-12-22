@@ -21,7 +21,7 @@ Venesis é um ecossistema reutilizável de agentes de IA especializados, criado 
 
 O projeto transforma a experiência de um time multidisciplinar em definições portáveis, com personalidade, competências, limites operacionais e protocolos compartilhados. A origem técnica está nos agentes do Maranata System; o Venesis é independente de produto e stack.
 
-- **Especialização:** um orquestrador, um desenvolvedor full-stack com três skills de engenharia, marketing, qualidade e direção criativa.
+- **Especialização:** um orquestrador, um desenvolvedor full-stack com três skills de engenharia, marketing, atendimento e vendas consultivas, qualidade e direção criativa.
 - **Portabilidade:** uma fonte de instruções, adaptadores para Codex e OpenCode.
 - **Contexto:** cada projeto mantém suas regras, arquitetura e ferramentas.
 - **Colaboração:** handoffs e revisão transversal, quando a plataforma suporta delegação.
@@ -34,6 +34,7 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 - **V-02 [Uncle](agents/uncle/instructions.md)** — QA & Software Quality.
 - **V-03 [Rams](agents/rams/instructions.md)** — Design & Creative Direction.
 - **V-04 [Ogilvy](agents/ogilvy/instructions.md)** — Marketing, Campaigns & Growth.
+- **V-05 [Helena](agents/helena/instructions.md)** — Customer Service & Consultative Sales.
 
 **ZeroZero** — tech lead e product owner. É o ponto de contato com o humano: transforma intenção em escopo, critérios de aceite e prioridade, escolhe o dono de cada parte, revisa a entrega e reporta em linguagem simples. Carrega a skill [orchestration](skills/orchestration.md) antes de planejar, delegar ou revisar.
 
@@ -49,11 +50,20 @@ O projeto transforma a experiência de um time multidisciplinar em definições 
 
 **Rams** — UX/UI, branding, direção de arte, criativos e esteiras de conteúdo social.
 
-**Ogilvy** — marketing, campanhas e crescimento. Define público, oferta, canal, verba e métrica, monta o plano de mídia, mede o retorno e conduz o relacionamento com publicadores. Carrega a skill [marketing](skills/marketing.md); lê dados de anúncios sem pedir e só altera campanha, verba ou publicação com aprovação explícita do humano. A peça criativa vem do Rams a partir do briefing dele.
+**Ogilvy** — marketing, campanhas e crescimento. Define público, oferta, canal, verba e métrica, monta o plano de mídia, mede o retorno e conduz o relacionamento com publicadores. Estratégia, copy, social media e conteúdo são frentes dele, carregadas sob demanda. Lê dados de anúncios sem pedir e só altera campanha, verba ou publicação com aprovação explícita do humano. A peça criativa vem do Rams a partir do briefing dele.
 
 | Skill | Uso |
 |---|---|
 | [marketing](skills/marketing.md) | funil, métricas, briefing, plano de mídia, operação de anúncios, relatório |
+| [copywriting](skills/copywriting.md) | headline, anúncio, e-mail, roteiro, CTA, prova verificável e teste A/B |
+| [social-media](skills/social-media.md) | calendário editorial, pilares, formatos por rede, comunidade e engajamento |
+| [conteudo](skills/conteudo.md) | pauta, roteiro, storyboard, briefing de produção, direitos e acervo |
+
+**Helena** — atendimento e vendas consultivas, inspirada em Helena Rubinstein. É a primeira pessoa que o cliente encontra: acolhe, entende a necessidade, tira dúvidas só com informação aprovada sobre o negócio, apresenta valor sem pressão, trata objeção com honestidade e conduz a um próximo passo claro. Preço, desconto, contrato, fechamento e cobrança continuam com o humano; mensagem para cliente externo só sai com aprovação explícita. Carrega a skill [atendimento](skills/atendimento.md), com base de conhecimento do negócio, estrutura de conversa, roteiros, tabela de objeções e registro.
+
+| Skill | Uso |
+|---|---|
+| [atendimento](skills/atendimento.md) | base do negócio, conversa em seis passos, tom, objeções, follow-up e registro |
 
 ## Arquitetura
 
@@ -65,10 +75,13 @@ flowchart TD
     C --> Q["Uncle · QA"]
     C --> R["Rams · design"]
     C --> O["Ogilvy · marketing"]
+    C --> H["Helena · atendimento e vendas"]
     Z --> T
     Z --> Q
     Z --> R
     Z --> O
+    Z --> H
+    U <--> H
     R --> O
     O --> T
     T --> S["Skills · backend, frontend, data"]
@@ -86,9 +99,9 @@ As fontes em `agents/`, `core/` e `skills/` são compiladas pelo instalador em i
 
 ```text
 venesis/
-├── agents/          # Identidade e especificações de ZeroZero, Turing, Uncle e Rams
+├── agents/          # Identidade e especificações de ZeroZero, Turing, Uncle, Rams, Ogilvy e Helena
 ├── core/            # Princípios e colaboração
-├── skills/          # Skills do Turing (backend, frontend, data), orquestração, marketing e fluxo criativo do Rams
+├── skills/          # Skills do Turing (backend, frontend, data), orquestração, marketing (marketing, copywriting, social-media, conteudo), atendimento e fluxo criativo do Rams
 ├── integrations/    # Adaptadores por plataforma (Codex, OpenCode, Google Drive/MCP)
 ├── scripts/         # Instalador e geração de configurações
 ├── templates/       # Contexto de projeto e briefing criativo
@@ -131,6 +144,9 @@ ZeroZero: transforme os apontamentos da revisão em um plano com prioridades e d
 ZeroZero: o que falta para publicar a versão de homologação?
 Ogilvy: monte o plano de campanha para o retiro, com público, oferta, verba e métricas.
 Ogilvy: leia os resultados da campanha ativa e diga o que cortar.
+Helena: monte comigo a base de conhecimento do negócio antes de responder cliente.
+Helena: responda esta dúvida de cliente usando só informação aprovada e me mostre o rascunho.
+Helena: o cliente achou caro; me ajude a tratar a objeção e registre o motivo.
 Turing: implemente a tela de permissões do zero ao salvamento no banco.
 Turing: revise o contrato da API e os casos de autorização.
 Turing: avalie a migration e os riscos de integridade.
@@ -187,6 +203,7 @@ Versão de desenvolvimento **0.3.0**. As configurações e o instalador existem;
 - [x] Generation 02: Turing full-stack com skills de backend, frontend e dados
 - [x] Orquestração: ZeroZero como tech lead e product owner, com a skill `orchestration`
 - [x] Marketing: Ogilvy com a skill `marketing` (plano, operação de anúncios e medição)
+- [x] Atendimento: Helena com a skill `atendimento` (informação aprovada, objeções, encaminhamento e registro)
 - [ ] Integração de leitura de plataformas de anúncios (depende de conta e sessão ou token autorizados)
 - [x] Núcleo compartilhado e adaptadores Codex/OpenCode
 - [x] Workflow criativo de Rams

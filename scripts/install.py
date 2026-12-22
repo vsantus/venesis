@@ -10,11 +10,13 @@ AGENTS = {
     "uncle": "QA and software quality",
     "rams": "UX/UI and creative direction",
     "ogilvy": "Marketing, campaigns and growth",
+    "helena": "Customer service and consultative sales",
 }
 SKILLS = {
     "zerozero": ["orchestration"],
     "turing": ["venesis-backend", "venesis-frontend", "venesis-data"],
-    "ogilvy": ["marketing"],
+    "ogilvy": ["marketing", "copywriting", "social-media", "conteudo"],
+    "helena": ["atendimento"],
 }
 SKILL_INFO = {
     "orchestration": (
@@ -35,7 +37,23 @@ SKILL_INFO = {
     ),
     "marketing": (
         "Marketing operations for audience, offer, campaigns, ad platforms, metrics and reporting: what to measure, how to brief and when approval is required.",
-        "antes de planejar campanha, analisar métrica, escrever copy, montar calendário ou operar plataforma de anúncios.",
+        "antes de planejar campanha, analisar métrica, montar plano de mídia ou operar plataforma de anúncios.",
+    ),
+    "copywriting": (
+        "Direct-response copywriting for ads, captions, emails, scripts, CTAs and landing pages: structure by format, persuasion with verifiable proof and review for invented claims.",
+        "antes de escrever ou revisar headline, legenda, anúncio, e-mail, roteiro, CTA ou texto de página.",
+    ),
+    "social-media": (
+        "Social media operations for editorial calendar, content pillars, formats per network, publishing with approval, community replies and engagement metrics.",
+        "antes de montar calendário editorial, planejar publicação orgânica, responder comentários ou ler métricas de redes sociais.",
+    ),
+    "conteudo": (
+        "Content production planning for video scripts, storyboards, carousels, articles, newsletters and podcasts: outline, creative brief, asset licensing and accessibility.",
+        "antes de montar pauta, roteiro, storyboard ou briefing de produção de conteúdo.",
+    ),
+    "atendimento": (
+        "Consultative customer service and sales for client conversations: approved-information base, conversation structure, tone, objection handling, escalation and conversation log. Use before answering a client, presenting the business, handling an objection or following up.",
+        "antes de responder cliente, apresentar o negócio, tirar dúvida, tratar objeção ou fazer follow-up.",
     ),
 }
 INLINE = {"rams": ["skills/rams-creative.md"]}
