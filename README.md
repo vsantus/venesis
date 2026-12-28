@@ -164,6 +164,26 @@ O humano fala com ZeroZero, que enquadra o pedido, prioriza e define os critéri
 
 Briefing → direção de arte → produção → revisão visual → aprovação → entrega para publicação. Rams pode produzir ativos com ferramentas disponíveis, sem publicar automaticamente. Consulte [a skill criativa](skills/rams-creative.md).
 
+### Skills externas de design do Rams
+
+Além das skills versionadas em `skills/`, o Rams usa estas skills externas para criar e revisar interfaces. Elas ficam isoladas no ambiente do agente e não são dependências automáticas do Venesis:
+
+| Skill | Origem | Papel |
+|---|---|---|
+| `frontend-design` | [Anthropic Skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Direção visual e implementação de interfaces com personalidade |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Auditoria visual, acessibilidade e detecção de padrões genéricos |
+| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Avaliação de projetos prontos e recomendações criativas de design |
+
+Para reproduzir o mesmo processo em outra máquina:
+
+1. Instale as skills externas somente na pasta isolada do agente Rams.
+2. Audite origem, licença, scripts, hooks e dependências antes de ativar uma skill.
+3. Use `taste-skill` e `impeccable` para analisar o projeto existente antes de alterar telas.
+4. Use `frontend-design` para criar a nova direção visual e entregar o handoff ao Turing.
+5. Mantenha as skills internas do Venesis versionadas em `skills/`.
+
+No projeto Despachante Jóia, esse fluxo gerou a prévia v14 e orientou a integração no Next.js. A instalação externa não adiciona credenciais, hooks globais, CLI ou binários nativos ao Venesis.
+
 ### Onde Rams salva os criativos
 
 Por padrão, no **projeto consumidor**, em `creatives/instagram/AAAA/MM/campaign-slug/` (o canal varia conforme o briefing). O agente cria pastas sob demanda:
